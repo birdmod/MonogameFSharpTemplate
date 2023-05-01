@@ -9,3 +9,15 @@ How to get all of this working
 6. dotnet new sln --name monogame-fsharp
 7. dotnet sln add .\monogame-fsharp\
 8. https://github.com/MonoGame/MonoGame/blob/develop/Documentation/articles/migrate_38.md
+
+
+How to run mgcb & editor
+========================
+
+`dotnet mgcb-editor`
+
+How to launch the game ?
+========================
+
+`cd monogame-fsharp`
+`dotnet run`

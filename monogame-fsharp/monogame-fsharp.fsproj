@@ -8,6 +8,9 @@
   <ItemGroup>
     <Compile Include="Game.fs" />
     <Compile Include="Program.fs" />
+    <Content Include="Content\**\*.xnb">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
   </ItemGroup>
   <Import Project="..\.paket\Paket.Restore.targets" />
   <Target Name="RestoreDotnetTools" BeforeTargets="Restore">

@@ -11,6 +11,8 @@ type Game1() as this =
     let _graphics = new GraphicsDeviceManager(this) 
     let mutable _spriteBatch = Unchecked.defaultof<SpriteBatch> 
 
+    let mutable _ballTexture = Unchecked.defaultof<Texture2D> 
+
     do this.Content.RootDirectory <- "Content"
 
     override this.Initialize() = 
@@ -22,6 +24,7 @@ type Game1() as this =
         // Create a new SpriteBatch, which can be used to draw textures.
         _spriteBatch <- new SpriteBatch(this.GraphicsDevice)
 
+        _ballTexture <- this.Content.Load<Texture2D>("ball")
         // TODO: use x.Content to load your game content here   
         // On Windows you can load any PNG file directly as Texture2D
 
@@ -40,7 +43,16 @@ type Game1() as this =
     
     override this.Draw(gameTime:GameTime) = 
         this.GraphicsDevice.Clear Color.CornflowerBlue
-
+        
         // TODO: Add your drawing code here
+        _spriteBatch.Begin()
+
+        let posX = ((_graphics.GraphicsDevice.Viewport.Width |> float32) / 2.0f) - ((_ballTexture.Width |> float32) / 2.0f)
+        let posY = ((_graphics.GraphicsDevice.Viewport.Height |> float32) / 2.0f) - ((_ballTexture.Height |> float32) / 2.0f)
+        _spriteBatch.Draw(_ballTexture, new Vector2(posX, posY), Color.White)
+
+        _spriteBatch.End()
+
+        base.Draw(gameTime)
 
         ()

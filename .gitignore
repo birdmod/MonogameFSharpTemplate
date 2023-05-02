@@ -315,3 +315,7 @@ monodroid*.msi
 /CompiledContent/Windows/IgnoreMe.dll
 *.cachefile
 *.dll
+
+**/Content/*.mgcontent
+**/Content/*.mgstats
+**/Content/*.xnb

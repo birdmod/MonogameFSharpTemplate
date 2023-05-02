@@ -26,10 +26,8 @@ What do to right after cloning ?
 
 `dotnet paket restore`
 
-`dotnet build`
-
 `dotnet mgcb-editor` > Open > "Content\Content.mgcb" > Build
 
-Launch the game:
+`dotnet build`
 
-`dotnet run monogame-fsharp\monogame-fsharp.fsproj`
+then you can **launch the game**: `dotnet run monogame-fsharp\monogame-fsharp.fsproj`

@@ -5,6 +5,8 @@ open Microsoft.Xna.Framework.Graphics
 open Microsoft.Xna.Framework.Content
 open Microsoft.Xna.Framework.Input
 
+type Isomorphism<'a, 'b> = ('a -> 'b) * ('b -> 'a)
+
 type Game1() as this = 
     inherit Game()
 
@@ -12,13 +14,24 @@ type Game1() as this =
     let mutable _spriteBatch = Unchecked.defaultof<SpriteBatch> 
 
     let mutable _ballTexture = Unchecked.defaultof<Texture2D> 
+    let mutable _ballPosition = Unchecked.defaultof<Vector2>
+    let mutable _ballSpeed = 0.0f
+
+    let mutable _additionalContentManager = Unchecked.defaultof<ContentManager>
 
     do this.Content.RootDirectory <- "Content"
+       
+       _additionalContentManager <- new ContentManager(this.Services);
+       _additionalContentManager.RootDirectory <- this.Content.RootDirectory
 
     override this.Initialize() = 
-        base.Initialize()
+        
         // TODO: Add your initialization logic here
-        ()
+
+        _ballPosition <- new Vector2((_graphics.PreferredBackBufferWidth |> float32) / 2.0f, (_graphics.PreferredBackBufferHeight |> float32) / 2.0f)
+        _ballSpeed <- 100.f
+
+        base.Initialize()
 
     override this.LoadContent() = 
         // Create a new SpriteBatch, which can be used to draw textures.
@@ -35,10 +48,15 @@ type Game1() as this =
     override this.Update(gameTime:GameTime) = 
         let isExitRequested() = 
             GamePad.GetState(PlayerIndex.One).Buttons.Back = ButtonState.Pressed || Keyboard.GetState().IsKeyDown(Keys.Escape)
-        
+
         if isExitRequested() then this.Exit()
         else 
             // TODO: Add your update logic here
+            let kstate = Keyboard.GetState()
+            if kstate.IsKeyDown(Keys.Up) then _ballPosition.Y <- _ballPosition.Y -  _ballSpeed * (float32)gameTime.ElapsedGameTime.TotalSeconds;
+            if kstate.IsKeyDown(Keys.Down) then _ballPosition.Y <- _ballPosition.Y +  _ballSpeed * (float32)gameTime.ElapsedGameTime.TotalSeconds;
+            if kstate.IsKeyDown(Keys.Left) then _ballPosition.X <- _ballPosition.X -  _ballSpeed * (float32)gameTime.ElapsedGameTime.TotalSeconds;
+            if kstate.IsKeyDown(Keys.Right) then _ballPosition.X <- _ballPosition.X +  _ballSpeed * (float32)gameTime.ElapsedGameTime.TotalSeconds;
             base.Update(gameTime)
     
     override this.Draw(gameTime:GameTime) = 
@@ -47,9 +65,20 @@ type Game1() as this =
         // TODO: Add your drawing code here
         _spriteBatch.Begin()
 
-        let posX = ((_graphics.GraphicsDevice.Viewport.Width |> float32) / 2.0f) - ((_ballTexture.Width |> float32) / 2.0f)
-        let posY = ((_graphics.GraphicsDevice.Viewport.Height |> float32) / 2.0f) - ((_ballTexture.Height |> float32) / 2.0f)
-        _spriteBatch.Draw(_ballTexture, new Vector2(posX, posY), Color.White)
+
+        _spriteBatch.Draw(
+            _ballTexture, 
+            _ballPosition, 
+            Unchecked.defaultof<System.Nullable<Rectangle>>, 
+            Color.White, 
+            0f,
+            new Vector2((_ballTexture.Width |> float32)/ 2.0f, (float32 _ballTexture.Height |> float32)/ 2.0f),
+            Vector2.One,
+            SpriteEffects.None,
+            0f
+            )
+
+        // _spriteBatch.Draw(_ballTexture, _ballPosition, Color.White);
 
         _spriteBatch.End()
 

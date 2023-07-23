@@ -30,4 +30,4 @@ What do to right after cloning ?
 
 `dotnet build`
 
-then you can **launch the game**: `dotnet run monogame-fsharp\monogame-fsharp.fsproj`
+then you can **launch the game**: `dotnet run --project monogame-fsharp\monogame-fsharp.fsproj`
